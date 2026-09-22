@@ -1,6 +1,6 @@
 #include <Arduino.h>
+#include <ESPAsyncWebServer.h>
 #include <LittleFS.h>
-#include <WebServer.h>
 #include <WiFi.h>
 #include <OtaPortal.h>
 
@@ -12,7 +12,7 @@
 #define WIFI_PASSWORD ""
 #endif
 
-WebServer server(80);
+AsyncWebServer server(80);
 OtaPortal portal;
 
 void setup() {
@@ -30,7 +30,7 @@ void setup() {
     Serial.printf("\nConnected. Open http://%s/ota\n", WiFi.localIP().toString().c_str());
 
     portal.setDeviceName("ESP32-C3");
-    portal.setDeviceId("example-device");
+    portal.setDeviceId("async-webserver-example");
     portal.setCredentials("admin", "change-this-password");
     portal.setOnStart([]() { Serial.println("OTA started"); });
     portal.setOnEnd([]() { Serial.println("OTA finished"); });
@@ -39,5 +39,4 @@ void setup() {
 }
 
 void loop() {
-    server.handleClient();
 }

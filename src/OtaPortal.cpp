@@ -128,8 +128,8 @@ void OtaPortal::begin(AsyncWebServer& server) {
         request->requestAuthentication();
         return false;
     };
-    server.on(_basePath.c_str(), HTTP_GET, [this, authorised](AsyncWebServerRequest* request) {
-        if (authorised(request)) request->send(200, "text/html; charset=utf-8", kHtml);
+    server.on(AsyncURIMatcher::exact(_basePath), HTTP_GET, [this, authorised](AsyncWebServerRequest* request) {
+        if (authorised(request)) request->send(200, "text/html; charset=utf-8", OTA_PAGE);
     });
     server.on(infoPath.c_str(), HTTP_GET, [this, authorised](AsyncWebServerRequest* request) {
         if (authorised(request)) request->send(200, "application/json", deviceInfoJson());

@@ -67,9 +67,19 @@ void loop() {
 
 Open `/ota` in a browser to use the portal.
 
-## Example
+## Examples
 
-The repository includes a full example at `examples/basic/` showing Wi-Fi setup, LittleFS mounting, authentication, and the OTA hooks.
+The repository includes two full examples showing Wi-Fi setup, LittleFS mounting, authentication, and the OTA hooks:
+
+- `examples/webserver/` uses the synchronous Arduino `WebServer`.
+- `examples/async-webserver/` uses `ESPAsyncWebServer` and `AsyncTCP`.
+
+Build the examples with the matching PlatformIO environments:
+
+```sh
+pio run -e esp32
+pio run -e esp32-async
+```
 
 ## API
 
