@@ -17,7 +17,6 @@ OtaPortal portal;
 
 void setup() {
     Serial.begin(115200);
-    LittleFS.begin(true);
     delay(2000);
 
     WiFi.mode(WIFI_STA);
@@ -31,9 +30,8 @@ void setup() {
 
     portal.setDeviceName("ESP32-C3");
     portal.setDeviceId("async-webserver-example");
-    portal.setCredentials("admin", "change-this-password");
-    portal.setOnStart([]() { Serial.println("OTA started"); });
-    portal.setOnEnd([]() { Serial.println("OTA finished"); });
+    portal.setOnStart([] { Serial.println("OTA started"); });
+    portal.setOnEnd([] { Serial.println("OTA finished"); });
     portal.begin(server);
     server.begin();
 }
