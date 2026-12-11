@@ -1,6 +1,6 @@
 {
   "name": "ESPOtaPortal",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A lightweight OTA portal for ESP32 firmware and filesystem images.",
   "keywords": [
     "esp32",
