@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `AsyncWebServer` support now targets only ESP32Async/ESPAsyncWebServer v3.12.1 with AsyncTCP v3.6.1. The archived `me-no-dev/ESPAsyncWebServer` is no longer supported.
+- Documented the ESPAsyncWebServer and AsyncTCP version requirements in `README.md`, and pinned the `esp32-async` PlatformIO environment to those release tags.
+- Limited the library to ESP32: removed `espressif8266` from `library.json` and `esp8266` from `library.properties`, since the code uses ESP-IDF-only headers.
+
 ## [0.2.0] - 2026-09-22
 
 ### Added

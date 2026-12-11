@@ -1,6 +1,6 @@
 # ESP OTA Portal
 
-`EspOtaPortal` is a lightweight Arduino library for adding a web-based OTA portal to ESP32 and ESP8266 projects.
+`EspOtaPortal` is a lightweight Arduino library for adding a web-based OTA portal to ESP32 projects.
 
 It attaches to a web server your firmware already runs and provides:
 
@@ -17,6 +17,13 @@ It attaches to a web server your firmware already runs and provides:
 - Keeps filesystem mounting and formatting in your application
 - Built-in UI with light/dark mode that follows the user’s OS
 - Drag-and-drop upload area with file preview and clear action
+
+## Requirements
+
+- Arduino-ESP32 core (ESP32 targets)
+- For `AsyncWebServer` support only: [ESP32Async/ESPAsyncWebServer](https://github.com/ESP32Async/ESPAsyncWebServer) **v3.12.1** and [ESP32Async/AsyncTCP](https://github.com/ESP32Async/AsyncTCP) **v3.6.1**
+
+The original `me-no-dev/ESPAsyncWebServer` is archived and is not supported. Versions older than ESPAsyncWebServer v3.9.0 do not compile with this library.
 
 ## Installation
 
