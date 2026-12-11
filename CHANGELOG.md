@@ -7,7 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-09-22
+## [0.3.0] - 2026-12-11
+
+### Changed
+- `AsyncWebServer` support now targets only ESP32Async/ESPAsyncWebServer v3.12.1 with AsyncTCP v3.6.1. The archived `me-no-dev/ESPAsyncWebServer` is no longer supported.
+- Documented the ESPAsyncWebServer and AsyncTCP version requirements in `README.md`, and pinned the `esp32-async` PlatformIO environment to those release tags.
+
+### Removed
+- ESP8266 support: removed `espressif8266` from `library.json` and `esp8266` from `library.properties`, since the code uses ESP-IDF-only headers.
+
 
 ### Added
 - Separate `examples/webserver/` and `examples/async-webserver/` sketches, replacing the single `examples/basic/` example.
@@ -29,7 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Enhanced theme handling in the OTA portal UI; fixed auto dark mode incorrectly applying dark mode in some browser extensions.
 
-[Unreleased]: https://github.com/Puch4tek/ESPOtaPortal/compare/0.2.0...HEAD
+[Unreleased]: https://github.com/Puch4tek/ESPOtaPortal/compare/0.3.0...HEAD
+[0.3.0]: https://github.com/Puch4tek/ESPOtaPortal/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/Puch4tek/ESPOtaPortal/compare/0.1.4...0.2.0
 [0.1.4]: https://github.com/Puch4tek/ESPOtaPortal/compare/0.1.3...0.1.4
 [0.1.3]: https://github.com/Puch4tek/ESPOtaPortal/releases/tag/0.1.3
